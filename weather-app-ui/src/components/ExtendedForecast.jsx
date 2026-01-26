@@ -1,8 +1,10 @@
 import React from 'react';
-import { getWeatherIcon, getConditionText } from '../utils/weatherUtils';
+import { getWeatherIcon, getConditionText, convertTemperature, getTemperatureSymbol } from '../utils/weatherUtils';
 
-const ExtendedForecast = ({ daily }) => {
+const ExtendedForecast = ({ daily, unit }) => {
   if (!daily || daily.length === 0) return null;
+
+  const tempSymbol = getTemperatureSymbol(unit);
 
   return (
     <div className="card extended-forecast">
@@ -13,9 +15,9 @@ const ExtendedForecast = ({ daily }) => {
             <div className="day-name">{index === 0 ? 'Today' : day.dayOfWeek}</div>
             <div className="forecast-icon">{getWeatherIcon(day.condition)}</div>
             <div className="forecast-temps">
-              <span className="high">{Math.round(day.highTemperature)}°</span>
+              <span className="high">{convertTemperature(day.highTemperature, unit)}{tempSymbol}</span>
               <span className="separator">/</span>
-              <span className="low">{Math.round(day.lowTemperature)}°</span>
+              <span className="low">{convertTemperature(day.lowTemperature, unit)}{tempSymbol}</span>
             </div>
             <div className="precipitation">💧 {day.precipitationChance}%</div>
           </div>

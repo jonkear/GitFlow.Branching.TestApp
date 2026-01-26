@@ -5,6 +5,7 @@ import CurrentConditions from './components/CurrentConditions';
 import ExtendedForecast from './components/ExtendedForecast';
 import AirQuality from './components/AirQuality';
 import HourlyForecast from './components/HourlyForecast';
+import TemperatureToggle from './components/TemperatureToggle';
 import './App.css';
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
   const [weatherData, setWeatherData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [temperatureUnit, setTemperatureUnit] = useState('F');
 
   // Fetch available cities on mount
   useEffect(() => {
@@ -58,15 +60,25 @@ function App() {
     setSelectedCity(city);
   };
 
+  const handleTemperatureToggle = (unit) => {
+    setTemperatureUnit(unit);
+  };
+
   return (
     <div className="app">
       <header className="app-header">
         <h1>🌤️ Weather Dashboard</h1>
-        <CitySelector 
-          cities={cities} 
-          selectedCity={selectedCity} 
-          onCityChange={handleCityChange} 
-        />
+        <div className="header-controls">
+          <CitySelector 
+            cities={cities} 
+            selectedCity={selectedCity} 
+            onCityChange={handleCityChange} 
+          />
+          <TemperatureToggle 
+            unit={temperatureUnit} 
+            onToggle={handleTemperatureToggle} 
+          />
+        </div>
       </header>
 
       {error && (
@@ -80,14 +92,14 @@ function App() {
       ) : weatherData ? (
         <main className="dashboard">
           <div className="dashboard-row">
-            <CurrentConditions current={weatherData.current} />
+            <CurrentConditions current={weatherData.current} unit={temperatureUnit} />
             <AirQuality current={weatherData.current} />
           </div>
           <div className="dashboard-row">
-            <HourlyForecast hourly={weatherData.hourly} />
+            <HourlyForecast hourly={weatherData.hourly} unit={temperatureUnit} />
           </div>
           <div className="dashboard-row">
-            <ExtendedForecast daily={weatherData.daily} />
+            <ExtendedForecast daily={weatherData.daily} unit={temperatureUnit} />
           </div>
         </main>
       ) : null}
