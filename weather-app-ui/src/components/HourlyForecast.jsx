@@ -1,11 +1,12 @@
 import React from 'react';
-import { getWeatherIcon } from '../utils/weatherUtils';
+import { getWeatherIcon, convertTemperature, getTemperatureSymbol } from '../utils/weatherUtils';
 
-const HourlyForecast = ({ hourly }) => {
+const HourlyForecast = ({ hourly, unit }) => {
   if (!hourly || hourly.length === 0) return null;
 
   // Show next 12 hours
   const displayHours = hourly.slice(0, 12);
+  const tempSymbol = getTemperatureSymbol(unit);
 
   const formatTime = (dateString) => {
     const date = new Date(dateString);
@@ -23,7 +24,7 @@ const HourlyForecast = ({ hourly }) => {
           <div key={index} className="hourly-item">
             <div className="hour-time">{index === 0 ? 'Now' : formatTime(hour.time)}</div>
             <div className="hour-icon">{getWeatherIcon(hour.condition)}</div>
-            <div className="hour-temp">{Math.round(hour.temperature)}°</div>
+            <div className="hour-temp">{convertTemperature(hour.temperature, unit)}{tempSymbol}</div>
             <div className="hour-precip">💧 {hour.precipitationChance}%</div>
             <div className="hour-wind">💨 {hour.windSpeed}</div>
           </div>

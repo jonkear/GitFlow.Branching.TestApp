@@ -57,6 +57,13 @@ body {
   background-clip: text;
 }
 
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
 /* City Selector */
 .city-selector {
   display: flex;
@@ -89,6 +96,44 @@ body {
   outline: none;
   border-color: var(--primary-color);
   box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+/* Temperature Toggle */
+.temperature-toggle {
+  display: flex;
+  background: var(--surface-light);
+  border-radius: 8px;
+  padding: 4px;
+  gap: 4px;
+  border: 2px solid var(--border-color);
+}
+
+.toggle-btn {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 50px;
+}
+
+.toggle-btn:hover {
+  background: rgba(74, 144, 226, 0.1);
+  color: var(--text-primary);
+}
+
+.toggle-btn.active {
+  background: var(--primary-color);
+  color: white;
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
+}
+
+.toggle-btn:focus {
+  outline: none;
 }
 
 /* Dashboard Layout */
