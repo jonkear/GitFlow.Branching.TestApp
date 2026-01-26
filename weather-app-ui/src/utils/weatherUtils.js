@@ -43,11 +43,11 @@ export const getAirQualityColor = (aqi) => {
   return '#7e0023';
 };
 
-export const convertTemperature = (fahrenheit, unit) => {
+export const convertTemperature = (temperature, unit) => {
   if (unit === 'C') {
-    return Math.round((fahrenheit - 32) * 5 / 9);
+    return Math.round((temperature - 32) * 5 / 9);
   }
-  return Math.round(fahrenheit);
+  return Math.round(temperature);
 };
 
 export const getTemperatureSymbol = (unit) => {
