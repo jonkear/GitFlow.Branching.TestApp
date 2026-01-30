@@ -37,6 +37,10 @@ const CurrentConditions = ({ current, unit }) => {
           <span className="detail-label">Wind Chill</span>
           <span className="detail-value">{convertTemperature(current.windChill, unit)}{tempSymbol}</span>
         </div>
+        <div className="detail-item">
+          <span className="detail-label">Precipitation Chance</span>
+          <span className="detail-value">{current.precipitationChance}%</span>
+        </div>
       </div>
     </div>
   );
