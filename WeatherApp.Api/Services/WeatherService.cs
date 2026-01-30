@@ -63,6 +63,7 @@ namespace WeatherApp.Api.Services
                 WindChill = baseTemp - _random.Next(0, 10),
                 Humidity = humidity,
                 WindSpeed = windSpeed,
+                PrecipitationChance = _random.Next(0, 100),
                 WindDirection = GetRandomWindDirection(),
                 Condition = condition,
                 AirQualityIndex = _random.Next(20, 150),

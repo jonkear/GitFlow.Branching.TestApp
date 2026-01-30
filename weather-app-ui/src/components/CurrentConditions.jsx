@@ -35,6 +35,10 @@ const CurrentConditions = ({ current }) => {
           <span className="detail-label">Wind Chill</span>
           <span className="detail-value">{Math.round(current.windChill)}°F</span>
         </div>
+        <div className="detail-item">
+            <span className="detail-label">Precipitation Chance</span>
+                  <span className="detail-value">{current.precipitationChance}%</span>
+        </div>
       </div>
     </div>
   );
