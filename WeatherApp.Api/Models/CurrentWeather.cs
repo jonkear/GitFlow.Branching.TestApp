@@ -7,7 +7,7 @@ namespace WeatherApp.Api.Models
         public double FeelsLike { get; set; }
         public double DewPoint { get; set; }
         public double WindChill { get; set; }
-        public double PrecipitationChance { get; set; }
+        public int PrecipitationChance { get; set; }
         public int Humidity { get; set; }
         public double WindSpeed { get; set; }
         public string WindDirection { get; set; } = string.Empty;
